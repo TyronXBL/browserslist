@@ -64,11 +64,21 @@ test('supports sections', () => {
   })
 })
 
+test('supports defaults section', () => {
+  equal(browserslist.parseConfig('[defaults]\nie 10\n[test]\nie 11'), {
+    defaults: ['ie 10'],
+    test: ['ie 11']
+  })
+})
+
 test('throws on duplicate sections', () => {
   let config = '[test]\nie 10\n[production test]\nie 11'
   throws(() => {
     browserslist.parseConfig(config)
   }, /Duplicate section test in Browserslist config/)
+  throws(() => {
+    browserslist.parseConfig('ie 9\n[defaults]\nie 10')
+  }, /Duplicate section defaults in Browserslist config/)
 })
 
 test('trims whitespaces', () => {

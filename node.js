@@ -409,7 +409,10 @@ module.exports = {
         if (IS_SECTION.test(line)) {
           sections = line.match(IS_SECTION)[1].trim().split(' ')
           sections.forEach(function (section) {
-            if (result[section]) {
+            if (
+              result[section] &&
+              (section !== 'defaults' || result.defaults.length > 0)
+            ) {
               throw new BrowserslistError(
                 'Duplicate section ' + section + ' in Browserslist config'
               )
